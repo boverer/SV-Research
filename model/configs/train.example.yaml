@@ -1,0 +1,11 @@
+# Set paths to your formal train data before invoking the training entry.
+purpose: train
+recipe: eres2net.yaml
+data:
+  manifest: ../../../Datasets/3D-Speaker/processed/manifests/train_manifest.csv
+  audio_root: ../../../Datasets/3D-Speaker/raw_data
+  dataset_id: 3d_speaker
+  split: train
+  noise: ../../../Datasets/augmentation/musan/wav.scp
+  reverb: ../../../Datasets/augmentation/rirs/wav.scp
+run_dir: ../experiments/eres2net_train

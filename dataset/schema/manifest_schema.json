@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SV-Research manifest row",
+  "description": "A CSV row projected to an object. The CSV header order and cross-row checks are defined in manifest.md.",
+  "type": "object",
+  "required": [
+    "dataset_id",
+    "split",
+    "utt_id",
+    "audio_path",
+    "speaker_id",
+    "segment_id",
+    "device",
+    "distance",
+    "dialect"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "split": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "utt_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "audio_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "allOf": [
+        {
+          "pattern": "^(?![/\\\\])(?!(?:[^/\\\\]*:))(?!(?:.*[/\\\\])?\\.\\.(?:[/\\\\]|$))[^:\\u0000-\\u001F]+$"
+        }
+      ]
+    },
+    "speaker_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "segment_id": {
+      "type": "string"
+    },
+    "device": {
+      "type": "string"
+    },
+    "distance": {
+      "type": "string"
+    },
+    "dialect": {
+      "type": "string"
+    }
+  }
+}

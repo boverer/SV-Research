@@ -1,0 +1,11 @@
+# Interface verification only. All paths are relative to this file.
+purpose: development_only
+recipe: eres2net.yaml
+data:
+  manifest: ../../../Datasets/3D-Speaker/processed/manifests/test_manifest_v2.csv
+  audio_root: ../../../Datasets/3D-Speaker/raw_data
+  dataset_id: 3d_speaker
+  split: test
+evaluation:
+  trial: ../../../SV-Project-Audit/phase2/general_trial_verified/trial_general.txt
+run_dir: ../experiments/development_only

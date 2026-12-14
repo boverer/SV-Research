@@ -1,0 +1,31 @@
+# 3D-Speaker ERes2Net base recipe, using the official model and loss.
+model:
+  feat_dim: 80
+  embedding_size: 192
+  m_channels: 32
+loss:
+  scale: 32.0
+  margin: 0.3
+  easy_margin: false
+optimizer:
+  lr: 0.2
+  momentum: 0.9
+  nesterov: true
+  weight_decay: 0.0001
+training:
+  seed: 1234
+  num_epochs: 70
+  save_epoch_freq: 5
+  log_batch_freq: 100
+  batch_size: 256
+  num_workers: 16
+  wav_len: 3.0
+  speed_perturb: true
+  aug_prob: 0.8
+  min_lr: 0.00005
+  warmup_epoch: 5
+  margin_schedule:
+    initial_margin: 0.0
+    final_margin: 0.3
+    increase_start_epoch: 20
+    fix_epoch: 50

@@ -1,0 +1,18 @@
+# Set the checkpoint to a verified embedding-model state dict.
+purpose: evaluation
+recipe: eres2net.yaml
+data:
+  manifest: ../../../Datasets/3D-Speaker/processed/manifests/test_manifest_v2.csv
+  audio_root: ../../../Datasets/3D-Speaker/raw_data
+  dataset_id: 3d_speaker
+  split: test
+evaluation:
+  decoder: torchaudio
+  device: cpu
+  checkpoint: ../experiments/eres2net_train/models/CKPT-EPOCH-70-00/embedding_model.ckpt
+  # embedding_dir: ../experiments/extraction-run  # Required for --stage score.
+  trial: ../../../SV-Project-Audit/phase2/general_trial_verified/trial_general.txt
+  p_target: 0.01
+  c_miss: 1.0
+  c_fa: 1.0
+run_dir: ../experiments/eres2net_evaluation
